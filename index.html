@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Един въпрос за Адриана</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; display: grid; place-items: center;
+    padding: 24px; font-family: system-ui, -apple-system, Segoe UI, sans-serif;
+    background: linear-gradient(135deg, #fff1f5, #f3e8ff);
+    color: #30243a;
+  }
+  main {
+    width: min(100%, 520px); text-align: center; padding: 38px 24px;
+    background: rgba(255,255,255,.92); border: 1px solid #ffffff;
+    border-radius: 28px; box-shadow: 0 18px 60px rgba(90,45,90,.14);
+  }
+  .heart { font-size: 42px; }
+  h1 { font-size: clamp(25px, 6vw, 36px); margin: 12px 0; }
+  p { color: #6d6074; font-size: 17px; line-height: 1.5; }
+  .arena { position: relative; height: 150px; margin-top: 26px; }
+  button {
+    border: 0; border-radius: 999px; padding: 14px 28px;
+    font-size: 17px; font-weight: 700; cursor: pointer;
+    box-shadow: 0 8px 18px rgba(50,30,60,.12);
+  }
+  #yes { background: #e84f83; color: white; position: absolute; left: 18%; top: 24px; }
+  #no { background: #eee8f2; color: #55485e; position: absolute; left: 58%; top: 24px; }
+  #result { min-height: 30px; margin-top: 8px; color: #d83d75; font-weight: 700; }
+  .small { font-size: 13px; margin-top: 18px; color: #95899a; }
+</style>
+</head>
+<body>
+<main>
+  <div class="heart">💌</div>
+  <h1>Адриана, имам един въпрос…</h1>
+  <p>Ще излезем ли някой ден заедно? 😊</p>
+  <div class="arena" id="arena">
+    <button id="yes" type="button">Да ❤️</button>
+    <button id="no" type="button">Не 🙈</button>
+  </div>
+  <div id="result" aria-live="polite"></div>
+  <div class="small">Един малък въпрос с усмивка 🙂</div>
+</main>
+<script>
+const no = document.getElementById('no');
+const yes = document.getElementById('yes');
+const arena = document.getElementById('arena');
+const result = document.getElementById('result');
+
+function moveNo() {
+  const maxX = Math.max(0, arena.clientWidth - no.offsetWidth);
+  const maxY = Math.max(0, arena.clientHeight - no.offsetHeight);
+  no.style.left = Math.round(Math.random() * maxX) + 'px';
+  no.style.top = Math.round(Math.random() * maxY) + 'px';
+}
+no.addEventListener('mouseenter', moveNo);
+no.addEventListener('touchstart', (e) => { e.preventDefault(); moveNo(); }, {passive:false});
+no.addEventListener('focus', moveNo);
+yes.addEventListener('click', () => {
+  result.textContent = 'Еха! 😊 Ще се радвам!';
+  yes.textContent = 'Ура! ❤️';
+  no.style.display = 'none';
+});
+no.addEventListener('click', moveNo);
+</script>
+</body>
+</html>
